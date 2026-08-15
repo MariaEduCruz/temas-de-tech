@@ -6,30 +6,92 @@
 <title>Sorteador de Temas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:wght@400;500;700&family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
   <div class="container">
-    <div class="eyebrow">Estudo de dev</div>
-    <h1>Estudando um tema aleatório de tech em 15 minutos</h1>
 
-    <div class="stage">
-      <div class="placeholder" id="placeholder">Clique em sortear para descobrir seu próximo tema de estudo</div>
-      <div class="theme-display" id="themeDisplay"></div>
-    </div>
+    <div class="eyebrow">Estudo de dev</div>
+    <h1>Estudando um tema<br>aleatório</h1>
+    <p class="subtitle">Sorteie. Estude 15 minutos. Explique em 1.</p>
+
+    <section class="screen" id="screen">
+      <div class="screen-grid"></div>
+      <div class="screen-content">
+        <div class="placeholder" id="placeholder">clique em sortear tema</div>
+        <div class="theme-display" id="themeDisplay"></div>
+      </div>
+    </section>
 
     <div class="actions">
       <button class="btn-primary" id="drawBtn">Sortear tema</button>
       <button class="btn-secondary" id="againBtn">Sortear de novo</button>
     </div>
+
+    <section class="timers">
+
+      <div class="timer-card" id="studyCard" data-state="idle">
+        <div class="timer-label">Tempo de estudo</div>
+        <div class="timer-display" id="studyDisplay">15:00</div>
+        <div class="timer-controls">
+          <button class="timer-btn" id="studyToggle">Iniciar</button>
+          <button class="timer-btn ghost" id="studyReset">Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="timer-card" id="explainCard" data-state="idle">
+        <div class="timer-label">Tempo pra explicar</div>
+        <div class="timer-display" id="explainDisplay">01:00</div>
+        <div class="timer-controls">
+          <button class="timer-btn" id="explainToggle">Iniciar</button>
+          <button class="timer-btn ghost" id="explainReset">Reiniciar</button>
+        </div>
+      </div>
+
+    </section>
+
   </div>
 
-  <footer>Sorteador de Temas - @devbyeduarda</footer>
+  <footer>Se exponha ao desconforto</footer>
+
+  <!-- Tela cheia: timer de estudo -->
+  <div class="fullscreen-timer" id="studyFullscreen" data-visible="false" data-state="idle">
+    <div class="fs-top">
+      <button class="fs-icon-btn" id="studyResetFs" aria-label="Reiniciar timer">↺</button>
+      <button class="fs-icon-btn" id="studyCloseFs" aria-label="Fechar tela cheia">✕</button>
+    </div>
+    <div class="fs-body">
+      <div class="fs-label">Tempo de estudo</div>
+      <div class="fs-theme" id="studyThemeFs">Sorteie um tema antes de começar</div>
+      <div class="fs-time" id="studyDisplayFs">15:00</div>
+    </div>
+    <button class="fs-play" id="studyToggleFs" data-playing="true" aria-label="Pausar ou retomar">
+      <span class="icon-play"></span>
+      <span class="icon-pause"><span></span><span></span></span>
+    </button>
+    <div class="fs-progress"><div class="fs-progress-fill" id="studyProgressFs"></div></div>
+  </div>
+
+  <!-- Tela cheia: timer de explicação -->
+  <div class="fullscreen-timer" id="explainFullscreen" data-visible="false" data-state="idle">
+    <div class="fs-top">
+      <button class="fs-icon-btn" id="explainResetFs" aria-label="Reiniciar timer">↺</button>
+      <button class="fs-icon-btn" id="explainCloseFs" aria-label="Fechar tela cheia">✕</button>
+    </div>
+    <div class="fs-body">
+      <div class="fs-label">Tempo pra explicar</div>
+      <div class="fs-theme" id="explainThemeFs">Sorteie um tema antes de começar</div>
+      <div class="fs-time" id="explainDisplayFs">01:00</div>
+    </div>
+    <button class="fs-play" id="explainToggleFs" data-playing="true" aria-label="Pausar ou retomar">
+      <span class="icon-play"></span>
+      <span class="icon-pause"><span></span><span></span></span>
+    </button>
+    <div class="fs-progress"><div class="fs-progress-fill" id="explainProgressFs"></div></div>
+  </div>
 
   <script src="script.js"></script>
-
 </body>
 </html>
